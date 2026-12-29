@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -12,8 +12,6 @@
         gtag('config', 'G-D9M2WH6F9C');
     </script>
     <meta charset="UTF-8">
-  <meta name="color-scheme" content="dark">
-  <script>document.documentElement.classList.add('gz-js')</script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content="CityHub Leasing administration login.">
@@ -29,7 +27,6 @@
     <link
         href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap"
         rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
     <!-- Phosphor Icons -->
     <script src="https://unpkg.com/@phosphor-icons/web" defer></script>
@@ -38,11 +35,11 @@
         :root {
             --ink: #060608;
             --panel: #0D0E12;
-            --gold: #CCFF00;
-            --gold-lt: #DFFF4F;
-            --gold-dk: #A3CC00;
-            --slate: #CBD5E1;
-            --slate-lt: #94A3B8;
+            --gold: #D4A853;
+            --gold-lt: #F0CE8C;
+            --gold-dk: #B8863A;
+            --slate: #8B94A3;
+            --slate-lt: #4B5563;
             --border: rgba(212, 168, 83, 0.18);
             --border-soft: rgba(255, 255, 255, 0.07);
             --f-display: 'Playfair Display', Georgia, serif;
@@ -477,8 +474,8 @@
 
         .login-btn:hover {
             background: var(--gold);
-            color: #000000;
-            box-shadow: 0 0 30px rgba(204, 255, 0, 0.35);
+            color: var(--ink);
+            box-shadow: 0 0 30px rgba(212, 168, 83, 0.35);
             transform: translateY(-2px);
         }
 
@@ -615,18 +612,18 @@
         max-width: 100% !important;
         overflow-x: hidden !important;
       }
-      
+
       .cta-actions {
         flex-direction: column !important;
         align-items: stretch !important;
       }
-      
+
       .btn-primary, .btn-ghost {
         text-align: center !important;
         justify-content: center !important;
         padding: 16px !important;
       }
-      
+
       .hero-actions {
         flex-direction: column !important;
         align-items: stretch !important;
@@ -649,17 +646,17 @@
         right: auto !important;
         padding-top: 32px !important;
       }
-      
+
       /* Fix text color in scrolled state so it's readable on dark background */
-      nav.scrolled .nav-links > a, 
+      nav.scrolled .nav-links > a,
       nav.scrolled .dropdown > .nav-trigger {
         color: rgba(255, 255, 255, 0.85) !important;
       }
-      nav.scrolled .nav-links > a:hover, 
+      nav.scrolled .nav-links > a:hover,
       nav.scrolled .dropdown > .nav-trigger:hover {
         color: var(--gold) !important;
       }
-      
+
       /* Ensure dropdown links are readable */
       .dropdown-panel a, .dropdown-menu a {
         color: rgba(255, 255, 255, 0.75) !important;
@@ -671,13 +668,9 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/cityhub-2026.css">
-<link rel="stylesheet" href="assets/css/genz-tokens.css">
-  <script defer src="assets/js/visibility-guard.js"></script>
-  <script defer src="assets/cityhub-2026.js"></script>
 </head>
 
-<body class="gz-login">
+<body>
     <h1 class="sr-only">CityHub Leasing Admin Login</h1>
 
     <div class="backdrop" aria-hidden="true">
@@ -737,6 +730,15 @@
             </button>
 
             <p id="msg"></p>
+            <button
+    type="button"
+    class="login-btn"
+    id="resendVerificationBtn"
+    onclick="window.resendVerificationEmail()"
+    style="margin-top: 12px;"
+>
+    Resend Verification Email
+</button>
 
             <a href="index.html" class="back-link"><i class="ph-bold ph-arrow-left"></i> Return to Homepage</a>
         </div>
@@ -812,69 +814,176 @@
     </script>
 
     <!-- Firebase Script -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyAUI6xoxsREuNJ1XXd7VS1GD0vC0iUYynY",
-            authDomain: "cityhubadmin.firebaseapp.com",
-            projectId: "cityhubadmin",
-            storageBucket: "cityhubadmin.firebasestorage.app",
-            messagingSenderId: "347595626474",
-            appId: "1:347595626474:web:33e5dfed12d586f88e4493",
-            measurementId: "G-D9M2WH6F9C"
-        };
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import {
+    getAuth,
+    signInWithEmailAndPassword,
+    sendEmailVerification,
+    signOut
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
+    const firebaseConfig = {
+        apiKey: "AIzaSyAUI6xoxsREuNJ1XXd7VS1GD0vC0iUYynY",
+        authDomain: "cityhubadmin.firebaseapp.com",
+        projectId: "cityhubadmin",
+        storageBucket: "cityhubadmin.firebasestorage.app",
+        messagingSenderId: "347595626474",
+        appId: "1:347595626474:web:33e5dfed12d586f88e4493",
+        measurementId: "G-D9M2WH6F9C"
+    };
 
-        window.login = async function () {
-            const email = document.getElementById("email").value.trim();
-            const password = document.getElementById("password").value.trim();
-            const msgElement = document.getElementById("msg");
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
 
-            if (email === "" || password === "") {
-                msgElement.innerText = "Please enter both email and password";
-                msgElement.style.color = "#EF4444"; // Red
-                return;
-            }
+    window.login = async function () {
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+        const msgElement = document.getElementById("msg");
+        const btn = document.querySelector('button[onclick="login()"]');
 
-            // Visual feedback during login
-            const btn = document.querySelector('.login-btn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = 'Authenticating... <i class="ph ph-spinner ph-spin"></i>';
-            btn.style.opacity = '0.9';
-            btn.style.pointerEvents = 'none';
-
-            try {
-                await signInWithEmailAndPassword(auth, email, password);
-                msgElement.innerText = "Login successful. Redirecting to Dashboard...";
-                msgElement.style.color = "#10B981"; // Green
-
-                setTimeout(() => {
-                    window.location.href = "admin.html";
-                }, 800);
-            }
-            catch (error) {
-                msgElement.innerText = "Invalid credentials. Please try again.";
-                msgElement.style.color = "#EF4444"; // Red
-                btn.innerHTML = originalText;
-                btn.style.opacity = '1';
-                btn.style.pointerEvents = 'auto';
-            }
+        if (!email || !password) {
+            msgElement.textContent = "Please enter both email and password.";
+            msgElement.style.color = "#EF4444";
+            return;
         }
 
-        // Allow 'Enter' key to trigger login
-        document.addEventListener("keydown", function (event) {
-            if (event.key === "Enter") {
-                login();
+        const originalText = btn.innerHTML;
+
+        btn.disabled = true;
+        btn.innerHTML = 'Authenticating... <i class="ph ph-spinner ph-spin"></i>';
+        msgElement.textContent = "";
+
+        try {
+            // Step 1: Authenticate with Firebase
+            const credential = await signInWithEmailAndPassword(
+                auth,
+                email,
+                password
+            );
+
+            // Step 2: Get Firebase ID token
+            const idToken = await credential.user.getIdToken(true);
+
+            // Step 3: Exchange ID token for secure server session
+            const response = await fetch(
+                "/.netlify/functions/create-session",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "same-origin",
+                    body: JSON.stringify({ idToken })
+                }
+            );
+
+            const result = await response.json().catch(() => ({}));
+
+            if (!response.ok || !result.success) {
+                throw new Error(
+                    result.message || "The server could not create an admin session."
+                );
             }
-        });
-    </script>
+
+            // Step 4: Redirect only after server confirms session creation
+            msgElement.textContent = "Login successful. Redirecting...";
+            msgElement.style.color = "#10B981";
+
+            window.location.replace("/admin.html");
+
+        } catch (error) {
+            // Clear Firebase client authentication on failure
+            try {
+                await auth.signOut();
+            } catch (_) {}
+
+            const authErrorMessages = {
+                "auth/invalid-credential": "Email or password is incorrect.",
+                "auth/wrong-password": "Email or password is incorrect.",
+                "auth/user-not-found": "Email or password is incorrect.",
+                "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+                "auth/network-request-failed": "Could not reach Firebase. Check your connection and try again."
+            };
+
+            msgElement.textContent = authErrorMessages[error.code] ||
+                error.message || "Login failed. Please try again.";
+
+            msgElement.style.color = "#EF4444";
+
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+    };
+
+    window.resendVerificationEmail = async function () {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const msgElement = document.getElementById("msg");
+    const btn = document.getElementById("resendVerificationBtn");
+
+    if (!email || !password) {
+        msgElement.textContent = "Enter your email and password first.";
+        msgElement.style.color = "#EF4444";
+        return;
+    }
+
+    btn.disabled = true;
+    msgElement.textContent = "Sending verification email...";
+    msgElement.style.color = "#D4A853";
+
+    try {
+        const credential = await signInWithEmailAndPassword(
+            auth,
+            email,
+            password
+        );
+
+        if (credential.user.emailVerified) {
+            msgElement.textContent = "Your email is already verified.";
+            msgElement.style.color = "#10B981";
+            return;
+        }
+
+        await sendEmailVerification(credential.user);
+
+        msgElement.textContent =
+            "Verification email sent. Check your inbox and spam folder.";
+
+        msgElement.style.color = "#10B981";
+
+    } catch (error) {
+        console.error("Verification error:", error.code);
+
+        msgElement.textContent =
+            error.code === "auth/too-many-requests"
+                ? "Too many attempts. Try again later."
+                : "Unable to send verification email. Check your credentials.";
+
+        msgElement.style.color = "#EF4444";
+
+    } finally {
+        await signOut(auth).catch(() => {});
+        btn.disabled = false;
+    }
+};
+
+    // Enter key support: submit the action associated with the focused button.
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+
+            if (document.activeElement?.id === "resendVerificationBtn") {
+                window.resendVerificationEmail();
+            } else {
+                window.login();
+            }
+        }
+    });
+</script>
+
 
 </body>
 
 </html>
-
-

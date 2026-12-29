@@ -1,11 +1,44 @@
+# Netlify local files
+.netlify/
+
+# Dependencies
 node_modules/
-data/knowledge-manifest.json
-data/local-leads.json
 
-# Local Netlify folder
-.netlify
-
-# Environment files
+# Environment variables and secrets
 .env
 .env.*
 !.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Firebase and service account credentials
+*service-account*.json
+*serviceaccount*.json
+firebase-adminsdk*.json
+
+# Private development tools
+.claude/
+.qodo/
+.vscode/
+
+# Logs and temporary files
+*.log
+.DS_Store
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Local backup configuration
+_netlify.toml
+
+# Database and backup protection
+*.db
+*.sqlite
+*.sqlite3
+*.bak
+*.sql
+*.dump

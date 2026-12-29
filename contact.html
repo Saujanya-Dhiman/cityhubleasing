@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -12,8 +12,6 @@
     gtag('config', 'G-D9M2WH6F9C');
   </script>
   <meta charset="UTF-8">
-  <meta name="color-scheme" content="dark">
-  <script>document.documentElement.classList.add('gz-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <!-- ================= SEO META ================= -->
@@ -46,7 +44,6 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;0,900;1,700;1,800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap"
     rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@700;800&display=swap" rel="stylesheet">
 
   <!-- ================= LIBRARIES ================= -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
@@ -56,22 +53,22 @@
   <!-- ================= GLOBAL STYLES (MATCHES SHOWROOM DESIGN SYSTEM) ================= -->
   <style>
     :root {
-      --ink: #FFFFFF;
-      --ink-80: rgba(255, 255, 255, 0.8);
-      --ink-40: rgba(255,255,255,.62);
-      --ink-10: rgba(255, 255, 255, 0.08);
-      --gold: #CCFF00;
-      --gold-lt: #CCFF00;
-      --gold-dk: #A3CC00;
-      --paper: #030305;
-      --white: rgba(13, 14, 21, 0.85);
-      --slate: #CBD5E1;
+      --ink: #0A0A0F;
+      --ink-80: rgba(10, 10, 15, 0.8);
+      --ink-40: rgba(10, 10, 15, 0.4);
+      --ink-10: rgba(10, 10, 15, 0.06);
+      --gold: #D4A853;
+      --gold-lt: #E8C47A;
+      --gold-dk: #B8863A;
+      --paper: #FAFAF8;
+      --white: #FFFFFF;
+      --slate: #64748B;
       --slate-lt: #94A3B8;
-      --border: rgba(255, 255, 255, 0.12);
+      --border: rgba(10, 10, 15, 0.1);
       --border-dk: rgba(255, 255, 255, 0.12);
-      --f-display: 'Syne', sans-serif;
-      --f-body: 'Plus Jakarta Sans', sans-serif;
-      --f-mono: 'JetBrains Mono', monospace;
+      --f-display: 'Playfair Display', Georgia, serif;
+      --f-body: 'DM Sans', system-ui, sans-serif;
+      --f-mono: 'DM Mono', monospace;
       --r-sm: 8px;
       --r-md: 16px;
       --r-lg: 24px;
@@ -119,7 +116,10 @@
       list-style: none;
     }
 
-    ::selection{background:var(--gz-accent);color:#000}
+    ::selection {
+      background: rgba(212, 168, 83, 0.2);
+      color: var(--gold-dk);
+    }
 
     ::-webkit-scrollbar {
       width: 8px;
@@ -155,7 +155,7 @@
     }
 
     nav.scrolled {
-      background:rgba(3,3,5,.82);
+      background: rgba(250, 250, 248, 0.92);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px);
       box-shadow: 0 1px 0 var(--border);
@@ -166,7 +166,7 @@
       font-weight: 800;
       font-size: 22px;
       letter-spacing: -0.5px;
-      color: var(--gz-text);
+      color: var(--white);
       display: flex;
       align-items: center;
       gap: 10px;
@@ -244,10 +244,10 @@
       top: calc(100% + 20px);
       left: 50%;
       transform: translateX(-50%) translateY(8px);
-      background: var(--gz-surface-solid);
+      background: var(--white);
       min-width: 270px;
       border-radius: var(--r-lg);
-      box-shadow:0 24px 60px -20px rgba(0,0,0,.7), 0 0 0 1px var(--border);
+      box-shadow: 0 24px 60px rgba(10, 10, 15, 0.14), 0 0 0 1px var(--border);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -307,7 +307,7 @@
       gap: 8px;
       padding: 10px 24px;
       background: var(--gold);
-      color: var(--gz-on-accent) !important;
+      color: var(--ink) !important;
       border-radius: 99px;
       font-weight: 600;
       font-size: 14px;
@@ -325,7 +325,7 @@
       display: none;
       font-size: 26px;
       cursor: pointer;
-      color: var(--gz-text);
+      color: var(--white);
       transition: color 0.3s;
     }
 
@@ -405,7 +405,7 @@
     .hero h1 {
       font-size: clamp(38px, 5.5vw, 60px);
       font-weight: 800;
-      color: var(--gz-text);
+      color: var(--white);
       margin-bottom: 22px;
       letter-spacing: -1.5px;
       opacity: 0;
@@ -430,7 +430,7 @@
 
     /* ================= TRUST STRIP ================= */
     .trust-section {
-      background: var(--gz-surface-solid);
+      background: var(--white);
       padding: 0 5%;
       margin-top: -2px;
     }
@@ -449,7 +449,7 @@
     }
 
     .trust-item {
-      background: var(--gz-surface-solid);
+      background: var(--white);
       padding: 32px 28px;
       display: flex;
       align-items: flex-start;
@@ -482,7 +482,7 @@
 
     .trust-item:hover .trust-icon {
       background: var(--gold);
-      color: var(--gz-on-accent);
+      color: var(--ink);
     }
 
     .trust-text h3 {
@@ -558,7 +558,7 @@
     }
 
     .info-box {
-      background: var(--gz-surface-solid);
+      background: var(--white);
       padding: 22px 26px;
       border-radius: var(--r-lg);
       box-shadow: var(--shadow-sm);
@@ -588,7 +588,7 @@
 
     .info-box:hover i {
       background: var(--gold);
-      color: var(--gz-on-accent);
+      color: var(--ink);
     }
 
     .info-text strong {
@@ -607,27 +607,26 @@
 
     /* Map styling */
     .map-box {
-      background: var(--gz-surface-solid);
+      background: var(--white);
       border-radius: var(--r-xl);
       box-shadow: var(--shadow-sm);
       overflow: hidden;
       border: 1px solid var(--border);
       margin-top: 26px;
       height: 250px;
-      position: relative;
+      filter: grayscale(0.15);
     }
 
     .map-box iframe {
       width: 100%;
       height: 100%;
-      min-height: 250px;
       border: 0;
       display: block;
     }
 
     /* ================= CONTACT FORM ================= */
     .contact-form {
-      background: var(--gz-surface-solid);
+      background: var(--white);
       padding: 48px;
       border-radius: var(--r-xl);
       box-shadow: var(--shadow-lg);
@@ -712,7 +711,7 @@
     .contact-form textarea:focus {
       outline: none;
       border-color: var(--gold);
-      background: var(--gz-surface-solid);
+      background: var(--white);
       box-shadow: 0 0 0 4px rgba(212, 168, 83, 0.14);
     }
 
@@ -728,7 +727,7 @@
       justify-content: center;
       gap: 10px;
       background: var(--gold);
-      color: var(--gz-on-accent);
+      color: var(--ink);
       border: none;
       padding: 17px;
       border-radius: 99px;
@@ -748,8 +747,8 @@
 
     /* ================= FOOTER ================= */
     footer {
-      background: var(--gz-bg);
-      color: rgba(255, 255, 255, 0.85);
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.6);
       padding: 0;
     }
 
@@ -764,13 +763,13 @@
     }
 
     .footer-brand .logo {
-      color: var(--gz-text);
+      color: var(--white);
       margin-bottom: 20px;
       margin-left: 0;
     }
 
     .footer-brand p {
-      color: #cbd5e1;
+      color: rgba(255, 255, 255, 0.55);
       margin-bottom: 26px;
       max-width: 300px;
       font-size: 14px;
@@ -790,7 +789,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(255, 255, 255, 0.5);
       font-size: 18px;
       transition: background 0.3s, color 0.3s, border-color 0.3s, transform 0.3s var(--ease-out-expo);
     }
@@ -804,10 +803,10 @@
 
     .footer-links h4 {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #f8fafc;
+      color: rgba(255, 255, 255, 0.35);
       margin-bottom: 22px;
       font-family: var(--f-mono);
     }
@@ -820,7 +819,7 @@
     }
 
     .footer-links a {
-      color: #e2e8f0;
+      color: rgba(255, 255, 255, 0.55);
       font-size: 14px;
       transition: color 0.25s, padding-left 0.25s var(--ease-out-expo);
     }
@@ -832,10 +831,10 @@
 
     .footer-contact h4 {
       font-size: 12px;
-      font-weight: 700;
+      font-weight: 600;
       letter-spacing: 2px;
       text-transform: uppercase;
-      color: #f8fafc;
+      color: rgba(255, 255, 255, 0.35);
       margin-bottom: 22px;
       font-family: var(--f-mono);
     }
@@ -845,7 +844,7 @@
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 16px;
-      color: #f8fafc;
+      color: rgba(255, 255, 255, 0.55);
       font-size: 14px;
     }
 
@@ -862,7 +861,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      color: #94a3b8;
+      color: rgba(255, 255, 255, 0.25);
       font-size: 13px;
       flex-wrap: wrap;
       gap: 16px;
@@ -874,7 +873,7 @@
     }
 
     .footer-bottom-links a {
-      color: #cbd5e1;
+      color: rgba(255, 255, 255, 0.3);
       font-size: 13px;
       transition: color 0.25s;
     }
@@ -1183,10 +1182,6 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="assets/cityhub-2026.css">
-<link rel="stylesheet" href="assets/css/genz-tokens.css">
-  <script defer src="assets/js/visibility-guard.js"></script>
-  <script defer src="assets/cityhub-2026.js"></script>
 </head>
 
 <body>
@@ -1277,7 +1272,7 @@
             <i class="ph-fill ph-map-pin"></i>
             <div class="info-text">
               <strong>Headquarters</strong>
-              <span>Plot No. C-210(B), GF, Phase 8B, Industrial Area, Sector 74, Sahibzada Ajit Singh Nagar, Punjab 140307</span>
+              <span>Phase 8b, Industrial Area, Sec-74 Mohali</span>
             </div>
           </div>
 
@@ -1299,15 +1294,8 @@
 
           <!-- Google Map -->
           <div class="map-box">
-            <iframe 
-              src="https://maps.google.com/maps?q=Cityhub+Leasing+-+Office+Spaces+for+Rent+in+Mohali/Chandigarh,+Plot+No.+C-210(B),+GF,+Phase+8B,+Industrial+Area,+Sector+74,+Sahibzada+Ajit+Singh+Nagar,+Punjab+140307&cid=15263790736004092515&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="250"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Cityhub Leasing - Office Spaces for Rent in Mohali/Chandigarh">
+            <iframe src="https://www.google.com/maps?q=CityHub+Leasing+Office+Sector+74+Mohali&output=embed"
+              loading="lazy" referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </div>
         </div>
@@ -1320,22 +1308,11 @@
             <p>This form directly pings our WhatsApp for immediate attention.</p>
 
             <div class="input-wrapper">
-              <div class="field gz-field">
-                <input type="text" id="name" name="name" autocomplete="name" placeholder=" " required>
-                <label for="name">Full name</label>
-              </div>
-              <div class="field gz-field">
-                <input type="email" id="email" name="email" autocomplete="email" placeholder=" " required>
-                <label for="email">Work email</label>
-              </div>
-              <div class="field gz-field">
-                <input type="tel" id="phone" name="phone" inputmode="numeric" autocomplete="tel" placeholder=" " required>
-                <label for="phone">Phone number</label>
-              </div>
-              <div class="field gz-field">
-                <textarea id="message" name="message" placeholder=" " required></textarea>
-                <label for="message">Requirement</label>
-              </div>
+              <input type="text" id="name" placeholder="Full Name" required>
+              <input type="email" id="email" placeholder="Business Email Address" required>
+              <input type="tel" id="phone" placeholder="Phone Number" required>
+              <textarea id="message" placeholder="What kind of space are you looking for? (Size, Location, Budget)"
+                required></textarea>
             </div>
 
             <button type="submit">Submit Request <i class="ph-bold ph-paper-plane-tilt"></i></button>
@@ -1441,7 +1418,10 @@
       }
     });
 
-    /* SECURITY disabled for accessibility */
+    document.addEventListener("contextmenu", e => e.preventDefault());
+    document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey && ["u", "s", "i", "c", "x"].includes(e.key.toLowerCase())) e.preventDefault();
+    });
   </script>
 
   <!-- WHATSAPP LOGIC (UNCHANGED LOGIC) -->
@@ -1450,14 +1430,6 @@
       const form = document.getElementById('contactForm');
       const whatsappNumber = '917696510579';
 
-      const phoneInput = document.getElementById('phone');
-      phoneInput.addEventListener('input', () => {
-        let d = phoneInput.value.replace(/\D/g, '');
-        if (d.length === 12 && d.startsWith('91')) d = d.slice(-10);
-        d = d.slice(0, 10);
-        phoneInput.value = d.length > 5 ? `+91 ${d.slice(0, 5)} ${d.slice(5)}` : (d ? `+91 ${d}` : '');
-      });
-
       form.addEventListener('submit', function (e) {
         e.preventDefault();
 
@@ -1465,16 +1437,13 @@
         const email = document.getElementById('email').value.trim();
         const phone = document.getElementById('phone').value.trim();
         const message = document.getElementById('message').value.trim();
-        const submitBtn = form.querySelector('button[type="submit"]');
 
         if (!name || !email || !phone || !message) {
           alert('Please fill all required fields.');
           return;
         }
 
-        const cleanPhone = phone.replace(/\D/g, '').slice(-10);
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span class="btn-spinner"></span> Sending';
+        const cleanPhone = phone.replace(/\D/g, '');
 
         const text = encodeURIComponent(
           `*New Inquiry from CityHub Leasing Website*\n\n` +
@@ -1485,11 +1454,7 @@
         );
 
         window.open(`https://wa.me/${whatsappNumber}?text=${text}`, '_blank');
-        setTimeout(() => {
-          form.reset();
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = 'Submit Request <i class="ph-bold ph-paper-plane-tilt"></i>';
-        }, 600);
+        form.reset();
       });
     })();
   </script>
@@ -1546,9 +1511,6 @@
     });
   </script>
 
-  <div id="aria-widget-root"></div>
-  <link rel="stylesheet" href="assets/css/chat-widget.css">
-  <script defer src="assets/js/chat-widget.js"></script>
 </body>
 
 </html>
