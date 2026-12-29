@@ -1,8 +1,14 @@
+
 {
   "name": "cityhub-leasing",
   "version": "1.0.0",
   "private": true,
   "dependencies": {
     "firebase-admin": "^14.7.0"
+  },
+  "overrides": {
+    "jwks-rsa": {
+      "jose": "5.10.0"
+    }
   }
 }
